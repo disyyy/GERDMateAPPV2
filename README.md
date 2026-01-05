@@ -1,87 +1,88 @@
-# GERD Care 🛡️
+# 🩺 GerdMate
+### 📱 Aplikasi Pendamping Pengelolaan GERD Berbasis Android
 
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-0095D5?style=for-the-badge&logo=kotlin&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)
-
-**GERD Care** adalah aplikasi pendamping harian bagi penderita asam lambung (GERD). Aplikasi ini dirancang untuk membantu pengguna membangun gaya hidup sehat melalui pengingat obat/makan, pelacakan gejala harian, dan analisis pola kesehatan otomatis berbasis AI.
-
----
-
-## ✨ Fitur Utama (Key Features)
-
-### 🧠 Smart Insight Engine (AI)
-Menganalisis pola kebiasaan mingguan pengguna dan memberikan wawasan yang dipersonalisasi:
-*   🟢 **Puji Kepatuhan**: Saat pengguna menjaga pola hidup sehat.
-*   🔴 **Peringatan Dini**: Saat terdeteksi kurang minum air atau gejala memburuk.
-*   🟡 **Deteksi Pola**: Mengenali pola gejala yang tidak stabil (erratic).
-
-### 🛡️ Safe Demo Mode
-Fitur unik untuk keperluan presentasi/demo:
-*   **Dummy Generator**: Membuat data palsu (air/gejala) untuk 7 hari terakhir tanpa menimpa data asli pengguna.
-*   **Biased Randomness**: Mensimulasikan skenario "Minggu Sehat", "Minggu Buruk", atau "Acak" untuk menguji respon AI.
-
-### 📊 Health Tracking
-*   **Water Tracker**: Target 8 gelas sehari dengan input cepat.
-*   **Symptom Log**: Catat kondisi harian dengan 5 skala emoji (😊 - 😫).
-*   **History & Charts**: Visualisasi grafik tren mood dan asupan air dlm 7 hari terakhir.
-*   **PDF Export**: Cetak laporan medis profesional untuk dibawa ke dokter.
-
-### ⏰ Smart Reminders
-*   **Reliable Alarms**: Menggunakan `AlarmManager` + `ForegroundService` agar tetap bunyi walau HP dalam mode tidur (Doze Mode).
-*   **Flexible Config**: Edit jam tayang, aktif/nonaktifkan pengingat dengan mudah.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-green?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Language-Kotlin-blue?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge"/>
+</p>
 
 ---
 
-## 🛠️ Tech Stack
+## 🧾 Deskripsi Umum
+**GerdMate** merupakan aplikasi mobile berbasis **Android** yang dirancang sebagai
+pendamping harian bagi pengguna dalam mengelola **Gastroesophageal Reflux Disease (GERD)**.
 
-Dibuat dengan standar pengembangan Android Modern:
+Aplikasi ini berfokus pada:
+- 📚 Edukasi kesehatan pencernaan  
+- ⏰ Pembentukan kebiasaan hidup teratur  
+- 📊 Pemantauan aktivitas harian terkait GERD  
 
-*   **Language**: [Kotlin](https://kotlinlang.org/)
-*   **Architecture**: MVVM (Model-View-ViewModel) + Repository Pattern
-*   **Local DB**: Room Database (SQLite)
-*   **Concurrency**: Coroutines & Flow
-*   **UI Components**: XML Layouts, Material Design
-*   **Charting**: MPAndroidChart
-
----
-
-## 🧠 Analisis Human-Computer Interaction (HCI)
-
-Pengembangan UI/UX aplikasi ini didasarkan pada prinsip-prinsip HCI:
-
-1.  **Fitts's Law (Hukum Fitts)**
-    *   Target sentuh penting (seperti tombol `+` air minum) dibuat besar dan mudah dijangkau ibu jari (*Thumb Zone*) untuk mempercepat interaksi.
-
-2.  **Hicks's Law (Hukum Hick)**
-    *   Pengambilan keputusan dipercepat dengan membatasi opsi input. Contoh: Input gejala hanya menggunakan **5 Emoji**, menghindari kebingungan typing atau slider angka.
-
-3.  **Visibility of System Status**
-    *   Setiap aksi penting (Generate Data, Export PDF) selalu memberikan umpan balik berupa *Toast Message* atau perubahan visual state instan.
-
-4.  **Error Prevention**
-    *   Fitur "Safe Demo Mode" secara cerdas mengecek ketersediaan slot kosong sebelum mengisi data, mencegah pengguna menimpa data kesehatan asli mereka secara tidak sengaja.
-
-5.  **Recognition vs Recall**
-    *   Menggunakan kode warna universal (Hijau=Aman, Merah=Bahaya) pada kartu Insight agar pengguna mengenali status kesehatan tanpa perlu membaca detail teks.
+> ⚠️ **Catatan:**  
+> GerdMate tidak menggantikan peran tenaga medis, melainkan berfungsi sebagai
+> alat bantu pendukung untuk pengelolaan GERD secara mandiri.
 
 ---
 
-## 🚀 Instalasi & Setup
-
-1.  **Clone Repository**
-    ```bash
-    git clone https://github.com/RioSudrajat/GerdCareApp.git
-    ```
-2.  **Buka di Android Studio**
-    *   File -> Open -> Pilih folder project.
-3.  **Sync Gradle**
-    *   Tunggu proses download dependency selesai.
-4.  **Run**
-    *   Jalankan di Emulator atau Device Fisik (Min SDK: 24).
+## ✨ Fitur Utama
+- 📖 **Edukasi GERD**  
+  Pengertian, gejala, penyebab, serta penanganan GERD
+- ⏰ **Pengingat Waktu Makan**  
+  Notifikasi otomatis sesuai jadwal
+- 💧 **Monitoring Konsumsi Air**  
+  Pencatatan dan riwayat konsumsi harian
+- 📊 **Analisis Kebiasaan**  
+  Grafik mingguan untuk evaluasi pola hidup
+- 🌿 **Tips Keseharian**  
+  Pola makan, gaya hidup, dan kebiasaan tidur sehat
 
 ---
 
-## 📄 Lisensi
-Proyek ini dikembangkan untuk tujuan edukasi dan portofolio pengembangan aplikasi Android berbasis HCI.
+## 🛠️ Teknologi yang Digunakan
+- 🧑‍💻 **Android Studio**
+- 🧩 **Kotlin**
+- 🎨 **Material Design**
+- 💾 **Local Storage** (penyimpanan data lokal)
 
+---
+
+## 📱 Output Aplikasi
+Aplikasi **GerdMate** menghasilkan antarmuka interaktif yang menampilkan:
+
+- 🕒 Informasi waktu & jadwal makan berikutnya
+- 🔔 Notifikasi pengingat makan
+- 💧 Riwayat & grafik konsumsi air
+- 📚 Konten edukasi & tips harian
+
+📈 Visualisasi data berbentuk grafik membantu pengguna memahami
+pola kebiasaan secara lebih jelas dan mendorong konsistensi
+dalam menjaga kesehatan pencernaan.
+
+---
+
+## 🏫 Institusi
+Aplikasi ini dikembangkan sebagai bagian dari **Tugas Akhir**, pada:
+
+- 🏛️ **Universitas Islam Negeri Sunan Gunung Djati Bandung**  
+  🌐 https://uinsgd.ac.id/
+
+- 💻 **Jurusan Informatika**  
+  Fakultas Sains dan Teknologi  
+  🌐 http://if.uinsgd.ac.id/
+
+---
+
+## 🎤 Pitch Deck
+📑 Pitch deck aplikasi **GerdMate** dapat diakses melalui tautan berikut:  
+🔗 [https://www.canva.com/design/DAG9YQezLSg/ZtR0RKf5oSqWJpZcf5lVeA/edit]
+
+---
+
+## 🚀 Status Pengembangan
+📌 **On Going / Prototype / Development Stage**
+
+---
+
+## 🤝 Kontribusi
+Kontribusi, saran, dan masukan sangat terbuka.  
+Silakan buat **issue** atau **pull request** jika ingin berkontribusi 🙌
