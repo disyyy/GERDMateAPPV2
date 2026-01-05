@@ -1,0 +1,54 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- BASE -->
+    <style name="Base.Theme.GerdMate" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- MAIN APP THEME -->
+    <style name="Theme.GerdMate" parent="Base.Theme.GerdMate">
+        <item name="colorPrimary">@color/green_500</item>
+        <item name="colorPrimaryVariant">@color/green_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/blue_500</item>
+        <item name="colorSecondaryVariant">@color/blue_700</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="android:timePickerDialogTheme">@style/MyTimePickerTheme</item>
+        <item name="alertDialogTheme">@style/MyAlertDialogTheme</item>
+    </style>
+
+    <!-- 🔥 SPLASH THEME -->
+    <style name="Theme.GerdMate.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Background splash -->
+        <item name="windowSplashScreenBackground">@color/white</item>
+
+        <!-- Icon splash (launcher icon lo) -->
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+
+        <!-- Lama animasi -->
+        <item name="windowSplashScreenAnimationDuration">400</item>
+
+        <!-- Theme setelah splash -->
+        <item name="postSplashScreenTheme">@style/Theme.GerdMate</item>
+    </style>
+
+
+    <!-- TIME PICKER -->
+    <style name="MyTimePickerTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/green_500</item>
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="android:headerBackground">@color/green_500</item>
+        <item name="android:numbersTextColor">@color/black</item>
+    </style>
+
+    <!-- ALERT -->
+    <style name="MyAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorAccent">@color/green_500</item>
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="android:background">@color/white</item>
+    </style>
+
+</resources>
