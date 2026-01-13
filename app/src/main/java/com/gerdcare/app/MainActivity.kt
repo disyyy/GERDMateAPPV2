@@ -1,50 +1,69 @@
 package com.gerdcare.app
 
-import android.os.Bundle
 import android.graphics.Color
+import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.navigation.fragment.NavHostFragment
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Splash screen
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
+        // Edge-to-edge
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
 
         setContentView(R.layout.activity_main)
 
+        // ===== NAVIGATION =====
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
                     as NavHostFragment
-
         val navController = navHostFragment.navController
 
-        findViewById<BottomNavigationView>(R.id.bottom_navigation)
-            .setupWithNavController(navController)
+        val bottomNav =
+            findViewById<BottomNavigationView>(R.id.bottom_navigation)
+
+        // Bottom nav hanya untuk FRAGMENT (5 item, aman)
+        bottomNav.setupWithNavController(navController)
+
+        // ===== POPUP DISCLAIMER =====
+        showDisclaimerIfNeeded()
     }
 
+    // ================= DISCLAIMER POPUP =================
+    private fun showDisclaimerIfNeeded() {
+        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+        val isAccepted = prefs.getBoolean("disclaimer_accepted", false)
 
-    /* ================= PERMISSIONS ================= */
+        if (!isAccepted) {
+            val dialogView = layoutInflater.inflate(R.layout.dialog_disclaimer, null)
 
-    private fun checkNotificationPermission() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                != android.content.pm.PackageManager.PERMISSION_GRANTED
-            ) {
-                requestPermissions(
-                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-                    101
-                )
-            }
+            val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+                .setView(dialogView)
+                .setCancelable(false)
+                .create()
+
+            dialogView.findViewById<android.widget.Button>(R.id.btnAgree)
+                .setOnClickListener {
+                    prefs.edit()
+                        .putBoolean("disclaimer_accepted", true)
+                        .apply()
+                    dialog.dismiss()
+                }
+
+            dialog.show()
         }
     }
+
+    /* ================= PERMISSIONS (PUNYA LU, AMAN) ================= */
 
     override fun onResume() {
         super.onResume()
